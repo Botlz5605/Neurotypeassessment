@@ -756,11 +756,14 @@ function renderQuestion() {
   optsEl.innerHTML = '';
   const letters = ['A', 'B', 'C', 'D'];
 
-  q.opts.forEach((opt, i) => {
+  // show the answers in this question's fixed mixed-up order; the answer stored is still the original option index
+  (ORDER[currentQ] || [0, 1, 2, 3]).forEach((i, pos) => {
+    const opt = q.opts[i];
     const btn = document.createElement('button');
     btn.className = 'option';
+    btn.dataset.opt = i;
     if (answers[currentQ] === i) btn.classList.add('selected');
-    btn.innerHTML = `<span class="marker">${letters[i]}</span><span>${opt.t}</span>`;
+    btn.innerHTML = `<span class="marker">${letters[pos]}</span><span>${opt.t}</span>`;
     btn.onclick = () => selectOption(i);
     optsEl.appendChild(btn);
   });
@@ -773,7 +776,7 @@ function renderQuestion() {
 function selectOption(i) {
   answers[currentQ] = i;
   const allBtns = document.querySelectorAll('.option');
-  allBtns.forEach((b, idx) => b.classList.toggle('selected', idx === i));
+  allBtns.forEach(b => b.classList.toggle('selected', Number(b.dataset.opt) === i));
   document.getElementById('nextBtn').disabled = false;
 }
 
@@ -795,6 +798,10 @@ function goBack() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
+
+/* Display order of the four answers, per question (original option indexes). Each option sits in each
+   on-screen position 7 or 8 times across the 30 questions, so no letter points to one type. */
+const ORDER = [[0,2,1,3],[1,3,0,2],[2,0,1,3],[3,1,0,2],[2,1,3,0],[2,0,3,1],[2,0,1,3],[3,0,2,1],[0,1,3,2],[1,3,0,2],[3,1,0,2],[0,3,1,2],[2,0,3,1],[1,2,0,3],[2,0,3,1],[1,3,2,0],[0,2,1,3],[1,3,2,0],[1,2,0,3],[0,2,3,1],[0,1,3,2],[2,0,1,3],[0,3,2,1],[1,3,2,0],[2,1,3,0],[3,2,0,1],[3,1,2,0],[3,2,0,1],[3,1,2,0],[3,0,1,2]];
 
 function calcScores() {
   rawScores = { "1A": 0, "1B": 0, "2A": 0, "2B": 0, "3": 0 };
