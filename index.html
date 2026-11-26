@@ -552,7 +552,7 @@ const QUESTIONS = [
   { dim: "Neurochemistry", q: "Your baseline motivation when life is boring?", opts: [
     { t: "I NEED stimulation. Boredom is unbearable.", s: { "1A": 3, "2A": 2, "3": 1 }, tr: { achievement: 2, adaptability: 1, patience: -2 } },
     { t: "I'm fine for a while, then need a new challenge.", s: { "1B": 3, "2A": 3, "1A": 1 }, tr: { adaptability: 2, achievement: 1 } },
-    { t: "I enjoy routine. Boredom doesn't bother me.", s: { "2B": 3, "3": 1 }, tr: { patience: 2, orderliness: 1, agreeability: 1 } },
+    { t: "I enjoy routine. Boredom doesn't bother me.", s: { "3": 3, "2B": 1 }, tr: { patience: 2, orderliness: 1, agreeability: 1 } },
     { t: "I overthink. Boredom turns into anxiety.", s: { "3": 3 }, tr: { cautiousness: 2, orderliness: 1 } }
   ]},
   { dim: "Neurochemistry", q: "When you learn a new skill, how does your brain handle it?", opts: [
@@ -582,7 +582,7 @@ const QUESTIONS = [
   { dim: "Training Response", q: "How long can you run the exact same program before needing change?", opts: [
     { t: "2–3 weeks max. I lose intensity.", s: { "1A": 3, "2A": 2, "1B": 1 }, tr: { adaptability: 1, patience: -2 } },
     { t: "4–6 weeks, then I want a shift.", s: { "1B": 3, "2A": 2, "2B": 1 }, tr: { adaptability: 2 } },
-    { t: "8–12 weeks easy. I love repeating the same lifts.", s: { "2B": 3, "3": 1 }, tr: { patience: 2, orderliness: 2 } },
+    { t: "8–12 weeks easy. I love repeating the same lifts.", s: { "3": 3, "2B": 1 }, tr: { patience: 2, orderliness: 2 } },
     { t: "I stick with things forever. Change stresses me.", s: { "3": 3, "2B": 2 }, tr: { orderliness: 2, patience: 2, cautiousness: 2 } }
   ]},
   { dim: "Training Response", q: "After a max-effort session, how do you feel 48h later?", opts: [
@@ -642,7 +642,7 @@ const QUESTIONS = [
   { dim: "Cognition", q: "How's your focus for detailed, repetitive work?", opts: [
     { t: "Terrible. I need constant novelty.", s: { "1A": 3, "2A": 2, "3": 1 }, tr: { patience: -2, orderliness: -1 } },
     { t: "Fine in short bursts with breaks.", s: { "1B": 3, "2A": 2 }, tr: { adaptability: 2 } },
-    { t: "Good. I can grind through it for hours.", s: { "2B": 3, "3": 1 }, tr: { patience: 2, orderliness: 2, mentalToughness: 1 } },
+    { t: "Good. I can grind through it for hours.", s: { "3": 3, "2B": 1 }, tr: { patience: 2, orderliness: 2, mentalToughness: 1 } },
     { t: "I focus but it drains me fast.", s: { "2B": 1, "3": 3 }, tr: { cautiousness: 1, orderliness: 1, achievement: 1 } }
   ]},
   { dim: "Cognition", q: "When making a hard decision, default mode?", opts: [
@@ -654,7 +654,7 @@ const QUESTIONS = [
   { dim: "Cognition", q: "How do you handle long projects with no immediate reward?", opts: [
     { t: "Struggle. I need short wins.", s: { "1A": 3, "2A": 2, "3": 1 }, tr: { patience: -2, achievement: 1 } },
     { t: "Fine if I set milestones along the way.", s: { "1B": 3, "2A": 2 }, tr: { orderliness: 2, achievement: 1 } },
-    { t: "Thrive. I love slow, compounding work.", s: { "2B": 3, "3": 2 }, tr: { patience: 2, mentalToughness: 1, orderliness: 1 } },
+    { t: "Thrive. I love slow, compounding work.", s: { "3": 3, "2B": 2 }, tr: { patience: 2, mentalToughness: 1, orderliness: 1 } },
     { t: "Anxiety builds. I worry about outcomes.", s: { "3": 3 }, tr: { cautiousness: 2, empathy: 1 } }
   ]},
   { dim: "Cognition", q: "Mental fatigue vs. physical fatigue — which hits first?", opts: [
@@ -666,7 +666,7 @@ const QUESTIONS = [
   { dim: "Lifestyle", q: "Your relationship with routine?", opts: [
     { t: "I resist it. Routine feels like a cage.", s: { "1A": 3, "2A": 2 }, tr: { orderliness: -2, adaptability: 1, aggressiveness: 1 } },
     { t: "Loose structure. Flexible within limits.", s: { "1B": 3, "2A": 3 }, tr: { adaptability: 2, orderliness: 1 } },
-    { t: "I thrive on routine. Same thing every day.", s: { "2B": 3, "3": 1 }, tr: { orderliness: 2, patience: 1 } },
+    { t: "I thrive on routine. Same thing every day.", s: { "3": 3, "2B": 1 }, tr: { orderliness: 2, patience: 1 } },
     { t: "I NEED routine or my anxiety spikes.", s: { "3": 3, "2B": 1 }, tr: { orderliness: 2, cautiousness: 2 } }
   ]},
   { dim: "Lifestyle", q: "At a social event, you typically...", opts: [
@@ -678,7 +678,7 @@ const QUESTIONS = [
   { dim: "Lifestyle", q: "How often do you change plans last-minute?", opts: [
     { t: "Constantly. New opportunities pull me.", s: { "1A": 3, "2A": 3, "1B": 1 }, tr: { adaptability: 2, orderliness: -1, cautiousness: -1 } },
     { t: "Sometimes — if something better comes up.", s: { "1B": 2, "2A": 2 }, tr: { adaptability: 1 } },
-    { t: "Rarely. Once I commit, I follow through.", s: { "2B": 3, "3": 1 }, tr: { orderliness: 2, agreeability: 1, patience: 1 } },
+    { t: "Rarely. Once I commit, I follow through.", s: { "3": 3, "2B": 1 }, tr: { orderliness: 2, agreeability: 1, patience: 1 } },
     { t: "Almost never. Last-minute stresses me.", s: { "3": 3, "2B": 2 }, tr: { orderliness: 2, cautiousness: 2 } }
   ]},
   { dim: "Lifestyle", q: "After a bad night's sleep, a long travel day, or a time-zone change, how do you bounce back?", opts: [
@@ -690,7 +690,7 @@ const QUESTIONS = [
   { dim: "Lifestyle", q: "Tolerance for ambiguity (unclear expectations, open-ended tasks)?", opts: [
     { t: "High. I create the structure myself.", s: { "1A": 3, "1B": 2, "2A": 1 }, tr: { selfEsteem: 2, adaptability: 1, mentalToughness: 1 } },
     { t: "Fine if I can ask questions and clarify.", s: { "1B": 2, "2A": 3 }, tr: { adaptability: 2, agreeability: 1 } },
-    { t: "Low. I want clear steps and outcomes.", s: { "2B": 3, "3": 1 }, tr: { orderliness: 2, patience: 1 } },
+    { t: "Low. I want clear steps and outcomes.", s: { "3": 3, "2B": 1 }, tr: { orderliness: 2, patience: 1 } },
     { t: "Terrible. Ambiguity spikes my anxiety.", s: { "3": 3 }, tr: { cautiousness: 2, orderliness: 2 } }
   ]},
   { dim: "Hormonal Cues", q: "How's your carb tolerance — how do you feel after a big carb meal?", opts: [
